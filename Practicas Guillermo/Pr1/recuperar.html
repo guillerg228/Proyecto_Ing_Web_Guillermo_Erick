@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8">
+		<title>Recuperar contraseña</title>
+	</head>
+	<body>
+		<header>
+			<h1>Recuperar Contraseña</h1>
+			<p>Si olvidaste tu contraseña ingresa tus datos:</p>
+		</header>
+		
+		<form action="login.html" method="post">
+        	<label for="user">Usuario o Email:</label>
+        	<input type="text" id="user" name="user" placeholder="Tu usuario o correo registrado" required>
+        	<br><br>
+        	
+        	<label for="new_password">Nueva contraseña:</label>
+        	<input type="password" id="new_password" name="new_password" placeholder="Escribe tu nueva contraseña" required>
+        	<br><br>
+        	
+        	<label for="cpasswrd">Confirma tu contraseña:</label>
+        	<input type="password" id="cpasswrd" name="confirm_password" placeholder="Repite tu nueva contraseña" required>
+        	<br><br>
+        	
+        	<button type="submit">Enviar</button>
+    	</form>
+	</body>
+</html>

@@ -1,0 +1,26 @@
+/* Oculta el checkbox original */
+.estrella {
+  display: none;
+}
+
+/* Estilo del label que actúa como botón */
+.estrella + label {
+  font-size: 2rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Estrella vacía (&star;) visible por defecto */
+.estrella + label .llena {
+  display: none;
+  color: gold;
+}
+
+/* Cuando está seleccionado: oculta la vacía y muestra la llena (&starf;) */
+.estrella:checked + label .vacia {
+  display: none;
+}
+
+.estrella:checked + label .llena {
+  display: inline;
+}
