@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+</head>
+<body>
+  <h2>Iniciar sesión</h2>
+
+  <!-- 1. Atributos id en los inputs -->
+  <label for="usuario">Usuario:</label>
+  <input type="text" id="usuario" name="usuario"><br><br>
+
+  <label for="password">Password:</label>
+  <input type="password" id="password" name="password"><br><br>
+
+  <!-- 2. Se asocia la función al botón Enviar -->
+  <button type="button" id="btnEnviar" onclick="validarLogin()">Enviar</button>
+
+  <!-- Aquí se imprime el resultado en pantalla -->
+  <div id="resultado"></div>
+
+  <script>
+    // Expresión regular para correo electrónico
+    const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Password: mínimo 8 caracteres, 1 mayúscula, 1 minúscula y 1 número
+    const regexPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    function validarLogin() {
+      console.log("=== Inicio de validación ===");
+
+      // Captura de valores
+      const usuario = document.getElementById("usuario").value.trim();
+      const password = document.getElementById("password").value;
+      const resultado = document.getElementById("resultado");
+
+      console.log("Usuario capturado:", usuario);
+      console.log("Password capturado:", password);
+
+      const errores = [];
+
+      // Validación del usuario (correo)
+      console.log("Validando formato de correo...");
+      if (regexCorreo.test(usuario)) {
+        console.log("✔ Correo válido");
+      } else {
+        console.error("✘ Correo inválido");
+        errores.push("El usuario debe ser un correo electrónico válido (ej. nombre@dominio.com).");
+      }
+
+      // Validación del password (se revisa cada regla por separado para depurar)
+      console.log("Validando formato de password...");
+
+      if (password.length >= 8) {
+        console.log("✔ Longitud mínima de 8 caracteres");
+      } else {
+        console.error("✘ Menos de 8 caracteres");
+        errores.push("El password debe tener mínimo 8 caracteres.");
+      }
+
+      if (/[A-Z]/.test(password)) {
+        console.log("✔ Contiene mayúscula");
+      } else {
+        console.error("✘ No contiene mayúscula");
+        errores.push("El password debe tener al menos 1 letra mayúscula.");
+      }
+
+      if (/[a-z]/.test(password)) {
+        console.log("✔ Contiene minúscula");
+      } else {
+        console.error("✘ No contiene minúscula");
+        errores.push("El password debe tener al menos 1 letra minúscula.");
+      }
+
+      if (/\d/.test(password)) {
+        console.log("✔ Contiene número");
+      } else {
+        console.error("✘ No contiene número");
+        errores.push("El password debe tener al menos 1 número.");
+      }
+
+      // Comprobación global con la regex completa
+      console.log("Password cumple regex completa:", regexPassword.test(password));
+
+      // Resultado en pantalla
+      if (errores.length === 0) {
+        console.log("=== Validación EXITOSA ===");
+        resultado.style.color = "green";
+        resultado.innerHTML = "✔ Validación exitosa: el usuario y el password tienen el formato correcto.";
+      } else {
+        console.log("=== Validación con ERRORES ===", errores);
+        resultado.style.color = "red";
+        resultado.innerHTML = "✘ Se encontraron errores:<ul><li>" +
+                              errores.join("</li><li>") + "</li></ul>";
+      }
+    }
+  </script>
+</body>
+</html>

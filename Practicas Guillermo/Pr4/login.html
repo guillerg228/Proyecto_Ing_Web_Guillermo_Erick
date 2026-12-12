@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+</head>
+<body>
+  <h2>Iniciar sesión</h2>
+
+  <form id="formLogin" action="/login" method="POST" onsubmit="return validarLogin()">
+    <label for="usuario">Usuario:</label>
+    <input type="text" id="usuario" name="usuario"><br><br>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password"><br><br>
+
+    <button type="submit" id="btnEnviar">Enviar</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const regexPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    function validarLogin() {
+      console.log("=== Validación en el navegador ===");
+      const usuario = document.getElementById("usuario").value.trim();
+      const password = document.getElementById("password").value;
+      const resultado = document.getElementById("resultado");
+      const errores = [];
+
+      console.log("Usuario capturado:", usuario);
+      console.log("Password capturado:", password);
+
+      if (!regexCorreo.test(usuario)) {
+        errores.push("El usuario debe ser un correo electrónico válido.");
+      }
+      if (!regexPassword.test(password)) {
+        errores.push("El password debe tener mínimo 8 caracteres, 1 mayúscula, 1 minúscula y 1 número.");
+      }
+
+      if (errores.length > 0) {
+        console.error("Errores:", errores);
+        resultado.style.color = "red";
+        resultado.innerHTML = "✘ Se encontraron errores:<ul><li>" +
+                              errores.join("</li><li>") + "</li></ul>";
+        return false; // cancela el envío al servidor
+      }
+
+      console.log("Formato correcto, enviando al servidor...");
+      return true; // permite el envío
+    }
+  </script>
+</body>
+</html>
